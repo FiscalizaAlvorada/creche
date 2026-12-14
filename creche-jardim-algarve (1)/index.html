@@ -93,8 +93,10 @@ a{color:#9a3412;text-underline-offset:3px}
       <div><span>Prazo previsto na placa</span><b>243 dias</b></div>
       <div><span>Tempo desde o início</span><b id="n-dec">—</b></div>
       <div><span>Além do prazo</span><b id="n-pct">—</b></div>
-      <div><span>Valor total da obra</span><b>R$ 2.862.169,44</b></div>
+      <div><span>Valor na placa</span><b>R$ 2.862.169,44</b></div>
+      <div><span>Valor do contrato após aditivo</span><b>R$ 3.048.109,44</b></div>
     </div>
+    <p class="nota" style="margin-top:12px">Em abril de 2026, um aditivo acrescentou R$ 185.940,00 (6,5%) ao contrato. O prazo não foi alterado. Detalhes em <a href="#atualizacoes">Últimas atualizações</a>.</p>
   </div>
 </section>
 
@@ -135,6 +137,31 @@ figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 </section>
 
 <style>
+.robo{display:flex;align-items:baseline;gap:10px;margin:10px 0 18px;font-size:15px;color:var(--mut)}
+.robo .luz{flex:none;width:10px;height:10px;border-radius:50%;background:#2f9e44;box-shadow:0 0 0 4px rgba(47,158,68,.15)}
+.robo.falhou .luz{background:var(--ala);box-shadow:0 0 0 4px rgba(232,89,12,.15)}
+.linha{list-style:none;margin:0;padding:0;max-width:80ch}
+.linha li{position:relative;padding:0 0 22px 28px;border-left:2px solid var(--line);margin-left:6px}
+.linha li:last-child{border-color:transparent;padding-bottom:0}
+.linha li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--asf)}
+.linha li.alerta::before{border-color:var(--ala);background:var(--ama)}
+.linha time{font:700 14px "Libre Franklin",sans-serif;color:var(--mut);letter-spacing:.02em}
+.linha h3{font-size:19px;margin:3px 0 4px}
+.linha p{margin:0 0 4px}
+.linha .fonte{font-size:14px;color:var(--mut)}
+.etq{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:#ecebe5;color:var(--mut);margin-left:6px;vertical-align:2px}
+.alerta .etq.tipo{background:#fde9dc;color:#9a3412}
+</style>
+<section class="band" id="atualizacoes">
+  <div class="wrap">
+    <h2>Últimas atualizações</h2>
+    <p class="nota">O que os documentos oficiais e a Prefeitura informaram sobre o prazo. Um robô confere o Portal Nacional de Contratações Públicas (PNCP) a cada 5 dias e registra aqui qualquer aditivo novo do contrato.</p>
+    <div class="robo" id="robo"><span class="luz" aria-hidden="true"></span><span id="robo-txt">Carregando…</span></div>
+    <ol class="linha" id="linha"></ol>
+  </div>
+</section>
+
+<style>
 .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn{min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:12px;font:600 16px "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none;border:2px solid var(--asf)}
 .btn.copia{background:var(--asf);color:var(--ama)}
@@ -149,7 +176,7 @@ figcaption{font-size:14px;color:var(--mut);margin-top:8px}
       <button class="btn copia" id="copia" type="button">Copiar o link</button>
     </div>
     <div class="aviso">
-      <p style="margin:0 0 6px"><b>Sobre os números.</b> O prazo e o valor vêm da placa da obra. Se houver prorrogação oficial do prazo, publicada pela Prefeitura ou pelo FNDE, o contador será ajustado e a mudança será informada aqui.</p>
+      <p style="margin:0 0 6px"><b>Sobre os números.</b> O prazo e o valor da placa vêm da própria placa; o valor atualizado do contrato vem do PNCP. Se houver prorrogação oficial do prazo, o contador será ajustado depois de conferido o documento, e a mudança aparecerá em <a href="#atualizacoes">Últimas atualizações</a>.</p>
       <p style="margin:0" id="situacao"></p>
     </div>
   </div>
@@ -213,6 +240,31 @@ figcaption{font-size:14px;color:var(--mut);margin-top:8px}
     catch (e) { b.textContent = link; }
     setTimeout(() => { b.textContent = 'Copiar o link'; }, 2500);
   });
+
+  // Últimas atualizações (arquivo atualizacoes.json, mantido pelo robô e pelo Fiscaliza Alvorada)
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const diaBR = iso => iso ? iso.slice(8,10) + '/' + iso.slice(5,7) + '/' + iso.slice(0,4) : '';
+  fetch('atualizacoes.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(a => {
+      const ok = a.resultadoVerificacao !== 'falhou';
+      $('#robo').classList.toggle('falhou', !ok);
+      $('#robo-txt').textContent = a.ultimaVerificacao
+        ? (ok ? 'Última verificação no PNCP: ' : 'Última tentativa de verificação (o PNCP não respondeu): ')
+          + diaBR(a.ultimaVerificacao) + ' às ' + a.ultimaVerificacao.slice(11,16) + '. Próxima em até 5 dias.'
+        : 'O robô ainda não fez a primeira verificação.';
+      $('#linha').innerHTML = (a.itens || []).map(i =>
+        '<li class="' + (i.tipo === 'alerta' ? 'alerta' : '') + '">'
+        + '<time datetime="' + esc(i.data) + '">' + diaBR(i.data) + '</time>'
+        + (i.autor === 'robo' ? '<span class="etq">encontrado pelo robô</span>' : '')
+        + '<h3>' + esc(i.titulo) + '</h3><p>' + esc(i.texto) + '</p>'
+        + '<span class="fonte">Fonte: ' + (i.link ? '<a href="' + esc(i.link) + '" target="_blank" rel="noopener">' + esc(i.fonte) + '</a>' : esc(i.fonte)) + '</span>'
+        + '</li>').join('');
+    })
+    .catch(() => {
+      $('#robo').classList.add('falhou');
+      $('#robo-txt').textContent = 'Não foi possível carregar as atualizações agora.';
+    });
 
   tique(); barra();
   if (!ENTREGUE) { setInterval(tique, 1000); setInterval(barra, 60000); }
