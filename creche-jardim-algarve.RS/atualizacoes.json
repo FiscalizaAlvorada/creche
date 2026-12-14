@@ -1,0 +1,49 @@
+{
+  "ultimaVerificacao": "2026-12-14T09:40-03:00",
+  "resultadoVerificacao": "ok",
+  "conhecido": {
+    "termos": [
+      1
+    ],
+    "vigenciaFim": "2026-12-22",
+    "valorGlobal": 2862169.44
+  },
+  "itens": [
+    {
+      "data": "2026-12-14",
+      "titulo": "Nenhuma prorrogação de prazo publicada até agora",
+      "texto": "O contrato nº 218/2025 com a Total Serviços em Obras Ltda vale até 22/12/2026. O único aditivo publicado no PNCP não trata de prazo, só de valor (veja abaixo). Não há documento estendendo o prazo da obra.",
+      "fonte": "PNCP",
+      "link": "https://pncp.gov.br/app/contratos/88000906000157/2025/194",
+      "tipo": "info",
+      "autor": "manual"
+    },
+    {
+      "data": "2026-10-05",
+      "titulo": "Prefeitura informa 27% de execução e nova previsão",
+      "texto": "Segundo a Prefeitura, a previsão é concluir a obra entre março e junho de 2027. É uma previsão anunciada, não uma prorrogação formal do contrato.",
+      "fonte": "Prefeitura de Alvorada",
+      "link": "https://www.alvorada.rs.gov.br/obras-de-duas-novas-escolas-avancam-e-devem-abrir-cerca-de-500-vagas-em-alvorada/",
+      "tipo": "info",
+      "autor": "manual"
+    },
+    {
+      "data": "2026-09-23",
+      "titulo": "Vence o prazo de término da placa",
+      "texto": "A obra não foi entregue na data prevista na placa. O contador começa aqui.",
+      "fonte": "Placa da obra",
+      "link": "",
+      "tipo": "alerta",
+      "autor": "manual"
+    },
+    {
+      "data": "2026-04-15",
+      "titulo": "Aditivo aumenta o valor do contrato em R$ 185.940,00 (6,5%)",
+      "texto": "O 1º termo aditivo acrescenta R$ 107.845,20 em serviços e R$ 78.094,80 em equipamentos, a pedido da Secretaria de Educação (processo nº 10644/2026). O contrato passa de R$ 2.862.169,44 para R$ 3.048.109,44. O documento não muda o prazo. Ele foi publicado no PNCP em 28/04/2026; lá, o campo de valor acrescido aparece como R$ 0, diferente do que diz o documento.",
+      "fonte": "PNCP, termo aditivo A ao contrato 218/2025",
+      "link": "https://pncp.gov.br/app/contratos/88000906000157/2025/194",
+      "tipo": "alerta",
+      "autor": "manual"
+    }
+  ]
+}
