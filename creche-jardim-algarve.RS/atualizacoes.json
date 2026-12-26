@@ -1,14 +1,24 @@
 {
-  "ultimaVerificacao": "2026-12-21T10:30-03:00",
+  "ultimaVerificacao": "2026-12-26T10:15-03:00",
   "resultadoVerificacao": "ok",
   "conhecido": {
     "termos": [
       1
     ],
     "vigenciaFim": "2026-12-22",
-    "valorGlobal": 2862169.44
+    "valorGlobal": 2862169.44,
+    "avisoVencimento": "2026-12-22"
   },
   "itens": [
+    {
+      "data": "2026-12-26",
+      "titulo": "Vigência do contrato terminou em 22/12/2026 sem aditivo de prazo publicado",
+      "texto": "Até esta verificação, o PNCP não mostrava aditivo ampliando a vigência. A publicação pode atrasar alguns dias.",
+      "fonte": "PNCP",
+      "link": "https://pncp.gov.br/app/contratos/88000906000157/2025/194",
+      "tipo": "alerta",
+      "autor": "robo"
+    },
     {
       "data": "2026-12-14",
       "titulo": "Nenhuma prorrogação de prazo publicada até agora",
